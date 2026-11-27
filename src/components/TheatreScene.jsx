@@ -20,6 +20,7 @@ export function TheatreScene({
   onSelectSeat,
   viewMode,
   perspective,
+  avatarGender,
   houseLightsOn,
   quality,
   recenterTick,
@@ -54,7 +55,12 @@ export function TheatreScene({
         <color attach="background" args={['#06060b']} />
         <fog attach="fog" args={['#06060b', 18, 42]} />
 
-        <TheatreArchitecture houseLightsOn={houseLightsOn} quality={quality} />
+        <TheatreArchitecture
+          houseLightsOn={houseLightsOn}
+          quality={quality}
+          isPlaying={isPlaying}
+          streamTitle={streamTitle}
+        />
 
         <CinemaScreen
           videoRef={videoRef}
@@ -84,6 +90,7 @@ export function TheatreScene({
           viewMode={viewMode}
           perspective={perspective}
           selectedSeat={selectedSeat}
+          avatarGender={avatarGender}
         />
 
         <CameraRig

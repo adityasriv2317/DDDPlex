@@ -5,6 +5,8 @@ export const ROW_CONFIGS = [
   { label: 'D', z: 2.25, floorY: 1.6, depth: 2.15, seats: 10, tier: 'vip', note: 'Director Sweet Spot' },
   { label: 'E', z: 4.4, floorY: 2.15, depth: 2.15, seats: 10, tier: 'standard', note: 'Elevated View' },
   { label: 'F', z: 6.72, floorY: 2.75, depth: 2.48, seats: 8, tier: 'recliner', note: 'Luxury Recliner' },
+  { label: 'G', z: 9.2, floorY: 3.35, depth: 2.48, seats: 8, tier: 'recliner', note: 'Luxury Recliner' },
+  { label: 'H', z: 11.68, floorY: 3.95, depth: 2.48, seats: 8, tier: 'recliner', note: 'Skyline Recliner' },
 ];
 
 export const SEATS_PER_ROW = 10;
@@ -25,7 +27,6 @@ export function generateSeats() {
         ? -(aisleHalfWidth + (halfCount - num) * seatPitch)
         : aisleHalfWidth + (num - halfCount - 1) * seatPitch;
 
-      // Subtle inward angle toward the center of the curved screen
       const angleToScreen = Math.atan2(-x, row.z - SCREEN_CENTER[2]);
       const rotationY = angleToScreen * 0.48;
 
@@ -60,10 +61,10 @@ export const DEFAULT_SEAT = THEATRE_SEATS.find((s) => s.id === 'D5') || THEATRE_
 
 /**
  * Returns the floor surface elevation Y at world (x, z) so the 3D avatar walks
- * cleanly up and down the tiered risers and back lounge walkway.
+ * cleanly up and down all tiered risers (A-H) and the rear projector lounge.
  */
 export function getFloorHeightAt(x, z) {
-  if (z >= 7.96) return 2.8;
+  if (z >= 12.92) return 4.0;
   for (let i = ROW_CONFIGS.length - 1; i >= 0; i--) {
     const row = ROW_CONFIGS[i];
     const halfD = row.depth / 2;
@@ -75,11 +76,17 @@ export function getFloorHeightAt(x, z) {
 }
 
 /**
- * Keeps the walking avatar inside auditorium walls and slides smoothly around seat boxes.
+ * Keeps the walking avatar inside auditorium walls and slides smoothly around seats & projector.
  */
 export function resolveWalkCollision(prevX, prevZ, nextX, nextZ) {
   let x = Math.max(-8.2, Math.min(8.2, nextX));
-  let z = Math.max(-7.6, Math.min(9.6, nextZ));
+  let z = Math.max(-7.6, Math.min(14.8, nextZ));
+
+  // Mini projector pedestal collision at (0, 14.35)
+  if (Math.abs(x) < 0.65 && z > 13.75 && z < 14.95) {
+    if (Math.abs(prevX) >= 0.65) x = prevX;
+    else z = prevZ;
+  }
 
   for (let i = 0; i < THEATRE_SEATS.length; i++) {
     const s = THEATRE_SEATS[i];
@@ -95,7 +102,6 @@ export function resolveWalkCollision(prevX, prevZ, nextX, nextZ) {
     const maxZ = sz + halfDBack;
 
     if (x > minX && x < maxX && z > minZ && z < maxZ) {
-      // Slide along whichever axis wasn't blocked first
       const wasOutsideX = prevX <= minX || prevX >= maxX;
       const wasOutsideZ = prevZ <= minZ || prevZ >= maxZ;
       if (wasOutsideX) x = prevX;

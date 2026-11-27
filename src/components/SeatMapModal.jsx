@@ -80,7 +80,7 @@ export function SeatMapModal({ isOpen, onClose, selectedSeat, onSelectSeat }) {
           </span>
           <span className="legend-item">
             <span className="legend-swatch" style={{ background: 'rgba(147, 51, 234, 0.85)' }} />
-            Recliner (Row F)
+            Recliners (F–H)
           </span>
           <span className="legend-item">
             <span className="legend-swatch" style={{ background: '#0ea5e9' }} />

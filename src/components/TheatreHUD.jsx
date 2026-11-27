@@ -40,6 +40,8 @@ export function TheatreHUD({
   viewMode,
   perspective,
   onTogglePerspective,
+  avatarGender,
+  onToggleAvatarGender,
   selectedSeat,
   nearbySeat,
   onEnterSeatSelect,
@@ -121,18 +123,27 @@ export function TheatreHUD({
     <div className="hud-layer">
       {/* Top Bar */}
       <div className="top-bar">
-        <div className="brand-pill glass-panel hud-interactive">
-          <span className="brand-dot" />
-          <span className="brand-title">DDD PLEX</span>
-          <span className="brand-sub">
-            {viewMode === 'watch' && selectedSeat
-              ? `Row ${selectedSeat.row} • ${selectedSeat.isRecliner ? 'Recliner' : 'Seat'} ${
-                  selectedSeat.number
-                } (${perspective.toUpperCase()})`
-              : viewMode === 'roam'
-              ? `Free Roam (${perspective.toUpperCase()})`
-              : 'Select a Seat or Walk Around'}
-          </span>
+        <div className="brand-group hud-interactive">
+          <div className="brand-pill glass-panel">
+            <span className="brand-dot" />
+            <span className="brand-title">DDD PLEX</span>
+            <span className="brand-sub">
+              {viewMode === 'watch' && selectedSeat
+                ? `Row ${selectedSeat.row} • ${selectedSeat.isRecliner ? 'Recliner' : 'Seat'} ${
+                    selectedSeat.number
+                  } (${perspective.toUpperCase()})`
+                : viewMode === 'roam'
+                ? `Free Roam (${perspective.toUpperCase()})`
+                : 'Select a Seat or Walk Around'}
+            </span>
+          </div>
+
+          <div className="now-playing-pill glass-panel" title={stream.streamTitle}>
+            <span className={`np-badge ${stream.isPlaying ? 'np-live' : ''}`}>
+              {stream.isPlaying ? 'NOW PLAYING' : 'READY'}
+            </span>
+            <span className="np-title">{stream.streamTitle || 'DDD Plex Screening'}</span>
+          </div>
         </div>
 
         <div className="top-actions hud-interactive">
@@ -150,14 +161,24 @@ export function TheatreHUD({
             <span>Seat Map</span>
           </button>
 
+          <button
+            type="button"
+            className={`btn glass-panel ${avatarGender === 'female' ? 'btn-active' : ''}`}
+            onClick={onToggleAvatarGender}
+            title="Switch between Girl (Kitty Band) and Guy 3D Avatar"
+          >
+            <User size={15} />
+            <span>{avatarGender === 'female' ? 'Girl' : 'Guy'}</span>
+          </button>
+
           {viewMode !== 'select' && (
             <button
               type="button"
               className={`btn glass-panel ${perspective === 'tpp' ? 'btn-active' : ''}`}
               onClick={onTogglePerspective}
-              title="Switch between First-Person (FPP) and Third-Person (TPP) view (Key: V)"
+              title="Switch between Third-Person (TPP) and First-Person (FPP) view (Key: V)"
             >
-              <User size={15} />
+              <Eye size={15} />
               <span>{perspective === 'fpp' ? 'FPP' : 'TPP'}</span>
             </button>
           )}
@@ -388,7 +409,7 @@ export function TheatreHUD({
           <div className="seat-banner glass-panel hud-interactive">
             <Armchair size={15} color="#38bdf8" />
             <span>
-              Welcome to DDD Plex • Tap any seat or Row F Recliner to watch, or Walk around!
+              Welcome to DDD Plex • Tap any seat or Rows F–H Recliners, or Walk around!
             </span>
           </div>
         ) : (

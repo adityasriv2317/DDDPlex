@@ -9,8 +9,8 @@ import {
   resolveWalkCollision,
 } from '../data/seats';
 
-const OVERVIEW_POS = new THREE.Vector3(0, 6.2, 9.6);
-const OVERVIEW_TARGET = new THREE.Vector3(0, 2.5, -3.0);
+const OVERVIEW_POS = new THREE.Vector3(0, 7.6, 14.4);
+const OVERVIEW_TARGET = new THREE.Vector3(0, 2.8, -1.5);
 
 function getAdaptiveFov(width, height) {
   const aspect = width / Math.max(1, height);
@@ -240,8 +240,8 @@ export function CameraRig({
 
         const desiredPos = eye.clone().add(camOffset);
         desiredPos.x = THREE.MathUtils.clamp(desiredPos.x, -10.3, 10.3);
-        desiredPos.z = THREE.MathUtils.clamp(desiredPos.z, -8.5, 10.1);
-        desiredPos.y = Math.max(selectedSeat.position[1] + 1.2, Math.min(8.8, desiredPos.y));
+        desiredPos.z = THREE.MathUtils.clamp(desiredPos.z, -8.5, 15.2);
+        desiredPos.y = Math.max(selectedSeat.position[1] + 1.2, Math.min(9.4, desiredPos.y));
 
         camera.position.lerp(desiredPos, 1 - Math.exp(-7 * dt));
         const lookAtPoint = eye.clone().add(forward.multiplyScalar(4.0));
@@ -339,8 +339,8 @@ export function CameraRig({
         const desiredPos = focus.clone().sub(forward.clone().multiplyScalar(camDist));
         desiredPos.y += 0.45;
         desiredPos.x = THREE.MathUtils.clamp(desiredPos.x, -10.3, 10.3);
-        desiredPos.z = THREE.MathUtils.clamp(desiredPos.z, -9.8, 10.1);
-        desiredPos.y = Math.max(p.y + 0.65, Math.min(8.8, desiredPos.y));
+        desiredPos.z = THREE.MathUtils.clamp(desiredPos.z, -9.8, 15.2);
+        desiredPos.y = Math.max(p.y + 0.65, Math.min(9.4, desiredPos.y));
 
         camera.position.lerp(desiredPos, 1 - Math.exp(-12 * dt));
         const lookAtTarget = focus.clone().add(forward.multiplyScalar(2.4));
@@ -383,12 +383,12 @@ export function CameraRig({
         enableDamping
         dampingFactor={0.08}
         minDistance={4}
-        maxDistance={17}
+        maxDistance={23}
         minPolarAngle={0.28}
         maxPolarAngle={1.36}
         minAzimuthAngle={-0.88}
         maxAzimuthAngle={0.88}
-        target={[0, 2.5, -3.0]}
+        target={[0, 2.8, -1.5]}
         onStart={() => {
           lookState.current.isTransitioning = false;
         }}

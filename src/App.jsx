@@ -12,7 +12,8 @@ export default function App() {
 
   const [selectedSeat, setSelectedSeat] = useState(DEFAULT_SEAT);
   const [viewMode, setViewMode] = useState('select'); // 'select' | 'watch' | 'roam'
-  const [perspective, setPerspective] = useState('fpp'); // 'fpp' | 'tpp'
+  const [perspective, setPerspective] = useState('tpp'); // 'tpp' (default) | 'fpp'
+  const [avatarGender, setAvatarGender] = useState('female'); // 'female' (default) | 'male'
   const [nearbySeat, setNearbySeat] = useState(null);
   const [hoveredInfo, setHoveredInfo] = useState(null);
   const [seatMapOpen, setSeatMapOpen] = useState(false);
@@ -25,8 +26,8 @@ export default function App() {
   const joystickRef = useRef({ x: 0, y: 0 });
   const playerStateRef = useRef({
     x: 0,
-    y: getFloorHeightAt(0, 8.6),
-    z: 8.6,
+    y: getFloorHeightAt(0, 13.4),
+    z: 13.4,
     facingYaw: 0,
     speed: 0,
   });
@@ -64,8 +65,8 @@ export default function App() {
       playerStateRef.current.facingYaw = 0;
     } else if (viewMode === 'select') {
       playerStateRef.current.x = 0;
-      playerStateRef.current.z = 8.4;
-      playerStateRef.current.y = getFloorHeightAt(0, 8.4);
+      playerStateRef.current.z = 13.4;
+      playerStateRef.current.y = getFloorHeightAt(0, 13.4);
       playerStateRef.current.facingYaw = 0;
     }
     setHoveredInfo(null);
@@ -75,6 +76,10 @@ export default function App() {
 
   const handleTogglePerspective = useCallback(() => {
     setPerspective((p) => (p === 'fpp' ? 'tpp' : 'fpp'));
+  }, []);
+
+  const handleToggleAvatarGender = useCallback(() => {
+    setAvatarGender((g) => (g === 'female' ? 'male' : 'female'));
   }, []);
 
   const handleHoverSeat = useCallback((seat, x = 0, y = 0) => {
@@ -145,6 +150,7 @@ export default function App() {
         onSelectSeat={handleSelectSeat}
         viewMode={viewMode}
         perspective={perspective}
+        avatarGender={avatarGender}
         houseLightsOn={houseLightsOn}
         quality={quality}
         recenterTick={recenterTick}
@@ -167,6 +173,8 @@ export default function App() {
         viewMode={viewMode}
         perspective={perspective}
         onTogglePerspective={handleTogglePerspective}
+        avatarGender={avatarGender}
+        onToggleAvatarGender={handleToggleAvatarGender}
         selectedSeat={selectedSeat}
         nearbySeat={nearbySeat}
         onEnterSeatSelect={() => {
